@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RTC Collab Starter</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 0; display: grid; grid-template-columns: 320px 1fr; height: 100vh; }
+    aside { border-right: 1px solid #ddd; padding: 12px; overflow-y: auto; }
+    main { display: grid; grid-template-rows: 1fr 240px; }
+    #videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; padding: 8px; background:#f7f7f7; overflow:auto;}
+    video { width: 100%; background: #000; aspect-ratio: 16/9; }
+    #controls { padding: 8px; border-top: 1px solid #ddd; display:flex; gap:8px; flex-wrap: wrap; align-items: center; }
+    #whiteboard { border:1px solid #ccc; width:100%; height:300px; display:block; }
+    .row { margin-bottom: 8px; }
+    input, button { padding: 6px 8px; }
+    #chat { height: 200px; overflow:auto; border:1px solid #ccc; padding:6px; background: #fff; }
+    .msg { margin: 4px 0; font-size: 14px; }
+    .me { opacity: 0.8; }
+    .toolbar { display:flex; gap:6px; align-items:center; margin-bottom:8px; }
+    small.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+</head>
+<body>
+  <aside>
+    <h2>RTC Collab</h2>
+    <div id="auth">
+      <div class="row"><input id="username" placeholder="username"></div>
+      <div class="row"><input id="password" type="password" placeholder="password"></div>
+      <div class="row">
+        <button id="btnRegister">Register</button>
+        <button id="btnLogin">Login</button>
+      </div>
+      <div class="row"><small id="authStatus"></small></div>
+    </div>
+
+    <hr>
+
+    <div id="room">
+      <div class="row"><input id="roomId" placeholder="room id (e.g., team1)"></div>
+      <div class="row">
+        <button id="btnJoin" disabled>Join Room</button>
+      </div>
+      <div class="row"><small class="mono" id="me"></small></div>
+    </div>
+
+    <hr>
+
+    <canvas id="whiteboard" width="280" height="300"></canvas>
+    <div class="toolbar">
+      <label>Size <input id="size" type="range" min="1" max="20" value="4"></label>
+      <input id="color" type="color" value="#111111">
+      <button id="btnClear">Clear</button>
+    </div>
+
+    <div class="row">
+      <input type="file" id="fileInput">
+      <button id="btnUpload" disabled>Upload & Share</button>
+    </div>
+
+    <div id="chat"></div>
+    <div class="row">
+      <input id="chatInput" placeholder="message..." style="width:70%">
+      <button id="btnSend" disabled>Send</button>
+    </div>
+  </aside>
+
+  <main>
+    <div id="videos">
+      <video id="localVideo" autoplay playsinline muted></video>
+    </div>
+    <div id="controls">
+      <button id="btnStart" disabled>Start Camera</button>
+      <button id="btnMic" disabled>Mute</button>
+      <button id="btnCam" disabled>Hide Cam</button>
+      <button id="btnShare" disabled>Share Screen</button>
+      <span><small>Peers: <span id="peerCount">0</span></small></span>
+    </div>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>
